@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Article Layout with CSS Variables</title>
+  <style>
+    /* Define font and spacing variables */
+    :root {
+      --font-size-base: 16px;
+      --font-size-heading: 2rem;
+      --font-size-subheading: 1.25rem;
+      --line-height-base: 1.6;
+      --spacing-small: 0.5rem;
+      --spacing-medium: 1rem;
+      --spacing-large: 2rem;
+    }
+
+    body {
+      font-size: var(--font-size-base);
+      line-height: var(--line-height-base);
+      margin: 0;
+      padding: var(--spacing-large);
+      font-family: 'Georgia', serif;
+      background-color: #fdfdfd;
+      color: #333;
+    }
+
+    article {
+      max-width: 700px;
+      margin: auto;
+      padding: var(--spacing-medium);
+    }
+
+    h1 {
+      font-size: var(--font-size-heading);
+      margin-bottom: var(--spacing-medium);
+    }
+
+    h2 {
+      font-size: var(--font-size-subheading);
+      margin-top: var(--spacing-large);
+      margin-bottom: var(--spacing-small);
+    }
+
+    p {
+      margin-bottom: var(--spacing-medium);
+    }
+
+    blockquote {
+      margin: var(--spacing-medium) 0;
+      padding-left: var(--spacing-medium);
+      border-left: 4px solid #ccc;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <article>
+    <h1>Designing with CSS Variables</h1>
+    <p>Using CSS variables for spacing and typography brings flexibility to your layout and makes future adjustments a breeze.</p>
+    <h2>Why It Matters</h2>
+    <p>Custom properties allow you to create a consistent typographic rhythm without hardcoding values into each element.</p>
+    <blockquote>“Typography is the art and technique of arranging type to make written language legible, readable, and appealing.”</blockquote>
+    <h2>Keep It Responsive</h2>
+    <p>You can also pair these variables with media queries to adapt font sizes and spacing to various screen sizes.</p>
+  </article>
+</body>
+</html>

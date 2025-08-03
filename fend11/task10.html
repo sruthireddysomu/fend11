@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Layout with CSS Variables</title>
+  <style>
+    
+    :root {
+      /* 📱 Breakpoints */
+      --bp-sm: 480px;
+      --bp-md: 768px;
+      --bp-lg: 1024px;
+
+      /* 📐 Spacing */
+      --space-sm: 0.75rem;
+      --space-md: 1.5rem;
+      --space-lg: 2.5rem;
+
+      /* 🎨 Colors */
+      --color-bg: #f9fafb;
+      --color-surface: #ffffff;
+      --color-text: #1f2937;
+      --color-accent: #2563eb;
+
+      /* ✒️ Fonts */
+      --font-base: 1rem;
+      --font-lg: 1.25rem;
+      --font-heading: 2rem;
+      --font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      margin: 0;
+      padding: var(--space-lg);
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+
+    .section {
+      background-color: var(--color-surface);
+      padding: var(--space-md);
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .section h2 {
+      font-size: var(--font-heading);
+      margin-bottom: var(--space-sm);
+      color: var(--color-accent);
+    }
+
+    .section p {
+      font-size: var(--font-base);
+      line-height: 1.6;
+    }
+
+    @media (min-width: var(--bp-md)) {
+      .container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .section p {
+        font-size: var(--font-lg);
+      }
+    }
+
+    @media (min-width: var(--bp-lg)) {
+      .container {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .section {
+        padding: var(--space-lg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="section">
+      <h2>Intro</h2>
+      <p>This layout scales with your screen using CSS variables for breakpoints and styles.</p>
+    </section>
+    <section class="section">
+      <h2>Design</h2>
+      <p>All key design tokens—spacing, fonts, colors—are defined once and reused consistently.</p>
+    </section>
+    <section class="section">
+      <h2>Responsive</h2>
+      <p>On larger screens, the grid adapts and text size increases for better readability.</p>
+    </section>
+  </div>
+</body>
+</html>

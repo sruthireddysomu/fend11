@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theme Switchable Layout</title>
+  <style>
+    /* Default Light Theme Variables */
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #1f2937;
+      --accent-color: #2563eb;
+    }
+
+    /* Dark Theme Overrides */
+    body.dark-theme {
+      --bg-color: #1a202c;
+      --text-color: #e2e8f0;
+      --accent-color: #90cdf4;
+    }
+
+    /* Apply Variables */
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    header {
+      background-color: var(--accent-color);
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    main {
+      padding: 2rem;
+    }
+
+    a {
+      color: var(--accent-color);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .note {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body class="light-theme">
+  <header>
+    <h1>Manual Theme Switcher</h1>
+  </header>
+  <main>
+    <p>This layout uses CSS variables for light and dark themes.</p>
+    <p><strong>To switch themes:</strong> edit the <code>class</code> on the <code>&lt;body&gt;</code> from <code>"light-theme"</code> to <code>"dark-theme"</code>.</p>
+    <a href="#">Explore more</a>
+    <p class="note">✨ Tip: You can also add a JavaScript toggle button to do this dynamically.</p>
+  </main>
+</body>
+</html>

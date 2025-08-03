@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reusable Button Component</title>
+  <style>
+    /* Variables for shared spacing and shapes */
+    :root {
+      --btn-padding: 0.75rem 1.5rem;
+      --btn-radius: 6px;
+
+      /* Primary Button Colors */
+      --primary-bg: #2563eb;
+      --primary-text: #ffffff;
+      --primary-hover: #1e4ed8;
+
+      /* Secondary Button Colors */
+      --secondary-bg: #f3f4f6;
+      --secondary-text: #1f2937;
+      --secondary-border: #d1d5db;
+      --secondary-hover: #e5e7eb;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9fafb;
+      padding: 2rem;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .btn {
+      padding: var(--btn-padding);
+      border-radius: var(--btn-radius);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-bg);
+      color: var(--primary-text);
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary-bg);
+      color: var(--secondary-text);
+      border: 1px solid var(--secondary-border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--secondary-hover);
+    }
+  </style>
+</head>
+<body>
+  <a href="#" class="btn btn-primary">Primary Button</a>
+  <a href="#" class="btn btn-secondary">Secondary Button</a>
+</body>
+</html>

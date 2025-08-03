@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scoped CSS Variables</title>
+  <style>
+  
+    :root {
+      --bg-color: #f9fafb;
+      --text-color: #1f2937;
+      --accent-color: #2563eb;
+      --padding: 1rem;
+      --radius: 8px;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: var(--padding);
+    }
+
+    section {
+      background-color: var(--bg-color);
+      padding: var(--padding);
+      border-radius: var(--radius);
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      color: var(--accent-color);
+    }
+
+
+    .highlight-section {
+      --bg-color: #fff7ed;
+      --text-color: #7c2d12;
+      --accent-color: #ea580c;
+    }
+
+    .highlight-section h2 {
+      color: var(--accent-color);
+    }
+
+    .highlight-section p {
+      color: var(--text-color);
+    }
+  </style>
+</head>
+<body>
+  <section>
+    <h2>Default Section</h2>
+    <p>This section uses the global CSS variables defined in <code>:root</code>.</p>
+  </section>
+
+  <section class="highlight-section">
+    <h2>Highlighted Section</h2>
+    <p>This section overrides background and text color variables using a scoped class.</p>
+  </section>
+</body>
+</html>

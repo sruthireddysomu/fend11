@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Button Hover Effects with Variables</title>
+  <style>
+    
+    :root {
+      --btn-padding: 0.75rem 1.5rem;
+      --btn-radius: 6px;
+      --btn-font-size: 1rem;
+
+    
+      --primary-bg: #2563eb;
+      --primary-text: #ffffff;
+      --primary-hover-bg: #1e4ed8;
+      --primary-hover-text: #f3f4f6;
+
+      
+      --btn-transition-speed: 0.3s;
+    }
+
+    body {
+      background-color: #f9fafb;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .btn {
+      padding: var(--btn-padding);
+      border-radius: var(--btn-radius);
+      font-size: var(--btn-font-size);
+      font-weight: 600;
+      background-color: var(--primary-bg);
+      color: var(--primary-text);
+      border: none;
+      cursor: pointer;
+      transition: background-color var(--btn-transition-speed) ease,
+                  color var(--btn-transition-speed) ease;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-hover-bg);
+      color: var(--primary-hover-text);
+    }
+  </style>
+</head>
+<body>
+  <button class="btn">Hover Me</button>
+</body>
+</html>

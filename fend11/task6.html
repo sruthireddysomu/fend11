@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Form with CSS Variables</title>
+  <style>
+    
+    :root {
+     
+      --space-xs: 0.5rem;
+      --space-sm: 1rem;
+      --space-md: 1.5rem;
+      --space-lg: 2rem;
+
+      
+      --font-base: 1rem;
+      --font-label: 0.95rem;
+      --font-heading: 1.5rem;
+      --font-family: 'Segoe UI', sans-serif;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+
+      --form-bg: #ffffff;
+      --input-border: #cbd5e1;
+      --input-focus: #2563eb;
+      --text-color: #1f2937;
+      --label-color: #374151;
+      --btn-bg: #2563eb;
+      --btn-text: #ffffff;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: var(--space-lg);
+      color: var(--text-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .form-container {
+      background-color: var(--form-bg);
+      padding: var(--space-lg);
+      border-radius: var(--radius-md);
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-container h2 {
+      font-size: var(--font-heading);
+      margin-bottom: var(--space-md);
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-size: var(--font-label);
+      color: var(--label-color);
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: var(--space-sm);
+      font-size: var(--font-base);
+      border: 1px solid var(--input-border);
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--space-md);
+      transition: border-color 0.3s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--input-focus);
+      outline: none;
+    }
+
+    button {
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--font-base);
+      border-radius: var(--radius-sm);
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      border: none;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: #1e4ed8;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Contact Us</h2>
+    <form>
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required />
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</body>
+</html>

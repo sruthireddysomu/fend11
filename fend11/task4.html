@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Card Component with CSS Variables</title>
+  <style>
+    /* Global style variables */
+    :root {
+      --card-border: 1px solid #ddd;
+      --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --card-padding: 1.5rem;
+      --card-radius: 8px;
+      --card-bg: #ffffff;
+      --card-text: #333;
+    }
+
+    body {
+      background-color: #f0f4f8;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      color: var(--card-text);
+      border: var(--card-border);
+      box-shadow: var(--card-shadow);
+      padding: var(--card-padding);
+      border-radius: var(--card-radius);
+      max-width: 400px;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Card Title</h2>
+    <p>This is a beautifully styled card component using CSS variables. Easy to theme, update, and reuse!</p>
+  </div>
+</body>
+</html>
